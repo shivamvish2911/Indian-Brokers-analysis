@@ -1,0 +1,6 @@
+Intro_Video_HTML = 
+"<div style='width:100%; height:98vh; margin:0; padding:0; overflow:hidden; border-radius:12px; background:#000;'>
+  <video width='100%' height='100%' controls playsinline style='object-fit:cover;'>
+    <source src='https://raw.githubusercontent.com/shivamvish2911/Indian-Brokers-analysis/main/indian-brokers-analysis-20s-1080p-24fps.webm' type='video/webm'>
+  </video>
+</div>"

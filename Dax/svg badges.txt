@@ -1,0 +1,27 @@
+1.
+
+Badge_City = "📍 " & SELECTEDVALUE('Brokers Details'[Headquarters])
+
+
+2.
+
+Badge_Rating = "⭐ " & FORMAT(SELECTEDVALUE('Brokers Details'[App_Rating]), "0.0") & " ★ Rating"
+
+
+3.
+
+
+Badge_Type = SELECTEDVALUE('Brokers Details'[Category]) & " Broker"
+
+
+4.
+
+Badge_Year = "📅 Est. " & SELECTEDVALUE('Brokers Details'[Founded_Year])
+
+
+5.
+
+
+Broker_Subtitle = 
+"Retail " & SELECTEDVALUE('Brokers Details'[Category]) & 
+" Brokerage  •  NSE & BSE Member  •  " & SELECTEDVALUE('Brokers Details'[Brand_Name])

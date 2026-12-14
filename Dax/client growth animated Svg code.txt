@@ -1,0 +1,75 @@
+SVG_Client_Growth_Animated = 
+VAR CurrentYear = MAX('Brokers Data 2021-2026'[Year])
+VAR CurrentClients = SUM('Brokers Data 2021-2026'[Active_Clients])
+VAR PrevClients = 
+    CALCULATE(
+        SUM('Brokers Data 2021-2026'[Active_Clients]),
+        REMOVEFILTERS('Brokers Data 2021-2026'[Year], 'Brokers Data 2021-2026'[Fiscal_Year]),
+        'Brokers Data 2021-2026'[Year] = CurrentYear - 1
+    )
+VAR Growth = DIVIDE(CurrentClients - PrevClients, PrevClients)
+
+VAR IsBlankVal = ISBLANK(Growth)
+VAR IsPos = NOT(IsBlankVal) && Growth > 0
+VAR IsNeg = NOT(IsBlankVal) && Growth < 0
+
+VAR DisplayTxt = 
+    IF(
+        IsBlankVal,
+        "N/A",
+        IF(
+            IsPos,
+            "▲ +" & SUBSTITUTE(FORMAT(Growth, "0.0%"), "%", "%25"),
+            IF(
+                IsNeg,
+                "▼ " & SUBSTITUTE(FORMAT(Growth, "0.0%"), "%", "%25"),
+                "0.0%25"
+            )
+        )
+    )
+
+VAR AccentColor = IF(IsPos, "%23156E3A", IF(IsNeg, "%23DC2626", "%236B7280"))
+VAR BgTint      = IF(IsPos, "%23E8F5E9", IF(IsNeg, "%23FEE2E2", "%23F3F4F6"))
+VAR TxtColor    = IF(IsPos, "%23156E3A", IF(IsNeg, "%23DC2626", "%23111827"))
+VAR TxtSize     = IF(LEN(DisplayTxt) > 10, 19, 23)
+
+VAR IconPath = 
+    IF(
+        IsPos,
+        "<polyline points='23 6 13.5 15.5 8.5 10.5 1 18'/><polyline points='17 6 23 6 23 12'/>",
+        IF(
+            IsNeg,
+            "<polyline points='23 18 13.5 8.5 8.5 13.5 1 6'/><polyline points='17 18 23 18 23 12'/>",
+            "<line x1='5' y1='12' x2='19' y2='12'/>"
+        )
+    )
+
+VAR AnimValues = IF(IsPos, "0,2; 0,-3; 0,2", IF(IsNeg, "0,-2; 0,3; 0,-2", "0,0; 0,0; 0,0"))
+
+RETURN
+"data:image/svg+xml;utf8," &
+"<svg xmlns='http://www.w3.org/2000/svg' width='220' height='100' viewBox='0 0 220 100'>" &
+  "<rect x='2' y='2' width='216' height='96' rx='12' fill='%23FFFFFF' stroke='%23E5E7EB' stroke-width='1.5'/>" &
+  
+  "<rect x='18' y='2' width='184' height='4' rx='2' fill='" & AccentColor & "'>" &
+    "<animate attributeName='width' from='0' to='184' dur='0.7s' fill='freeze'/>" &
+  "</rect>" &
+  
+  "<text x='18' y='38' font-family='Segoe UI, sans-serif' font-size='12.5' font-weight='600' fill='%236B7280'>Client Growth (YoY)</text>" &
+  
+  "<text x='18' y='74' font-family='Segoe UI, sans-serif' font-size='" & TxtSize & "' font-weight='700' fill='" & TxtColor & "'>" &
+    "<animate attributeName='opacity' from='0' to='1' dur='0.6s' fill='freeze'/>" &
+    DisplayTxt &
+  "</text>" &
+  
+  "<rect x='158' y='28' width='46' height='46' rx='12' fill='" & BgTint & "'>" &
+    "<animate attributeName='opacity' values='1;0.6;1' dur='2s' repeatCount='indefinite'/>" &
+  "</rect>" &
+  
+  "<g transform='translate(168,38) scale(1.1)' fill='none' stroke='" & AccentColor & "' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'>" &
+    "<g>" &
+      IconPath &
+      "<animateTransform attributeName='transform' type='translate' values='" & AnimValues & "' dur='1.8s' repeatCount='indefinite'/>" &
+    "</g>" &
+  "</g>" &
+"</svg>"

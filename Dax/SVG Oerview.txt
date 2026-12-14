@@ -1,0 +1,291 @@
+1.
+
+SVG_OV_1_MTF = 
+VAR _Val = SUM('Brokers Data 2021-2026'[MTF_Book_Cr])
+VAR _Txt = IF(_Val >= 1000, "₹" & FORMAT(_Val / 1000, "0.0") & "K Cr", "₹" & FORMAT(_Val, "#,##0") & " Cr")
+RETURN
+"data:image/svg+xml;utf8," &
+"<svg xmlns='http://www.w3.org/2000/svg' width='220' height='100' viewBox='0 0 220 100'>" &
+  "<rect x='2' y='2' width='216' height='96' rx='12' fill='%23FFFFFF' stroke='%23E5E7EB' stroke-width='1.5'/>" &
+  
+  "<rect x='18' y='2' width='184' height='4' rx='2' fill='%23156E3A'>" &
+    "<animate attributeName='width' from='0' to='184' dur='0.7s' fill='freeze'/>" &
+  "</rect>" &
+  
+  "<text x='18' y='38' font-family='Segoe UI, sans-serif' font-size='12.5' font-weight='600' fill='%236B7280'>Total MTF Book</text>" &
+  
+  "<text x='18' y='74' font-family='Segoe UI, sans-serif' font-size='23' font-weight='700' fill='%23111827'>" &
+    "<animate attributeName='opacity' from='0' to='1' dur='0.6s' fill='freeze'/>" &
+    _Txt &
+  "</text>" &
+  
+  "<rect x='158' y='28' width='46' height='46' rx='12' fill='%23E8F5E9'>" &
+    "<animate attributeName='opacity' values='1;0.65;1' dur='2.2s' repeatCount='indefinite'/>" &
+  "</rect>" &
+  
+  "<g transform='translate(168,38) scale(1.1)' fill='none' stroke='%23156E3A' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'>" &
+    "<g>" &
+      "<rect x='2' y='7' width='20' height='14' rx='2' ry='2' stroke-dasharray='70' stroke-dashoffset='70'>" &
+        "<animate attributeName='stroke-dashoffset' values='70;0;0;70' keyTimes='0;0.4;0.82;1' dur='2.4s' repeatCount='indefinite'/>" &
+      "</rect>" &
+      "<path d='M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16'/>" &
+      "<animateTransform attributeName='transform' type='translate' values='0,1; 0,-2; 0,1' dur='2.4s' repeatCount='indefinite'/>" &
+    "</g>" &
+  "</g>" &
+"</svg>"
+
+
+
+
+
+
+2.
+
+SVG_OV_2_PAT = 
+VAR _Val = SUM('Brokers Data 2021-2026'[Net_Profit_PAT_Cr])
+VAR _Txt = IF(ABS(_Val) >= 1000, "₹" & FORMAT(_Val / 1000, "0.0") & "K Cr", "₹" & FORMAT(_Val, "#,##0") & " Cr")
+RETURN
+"data:image/svg+xml;utf8," &
+"<svg xmlns='http://www.w3.org/2000/svg' width='220' height='100' viewBox='0 0 220 100'>" &
+  "<rect x='2' y='2' width='216' height='96' rx='12' fill='%23FFFFFF' stroke='%23E5E7EB' stroke-width='1.5'/>" &
+  
+  "<rect x='18' y='2' width='184' height='4' rx='2' fill='%23156E3A'>" &
+    "<animate attributeName='width' from='0' to='184' dur='0.7s' fill='freeze'/>" &
+  "</rect>" &
+  
+  "<text x='18' y='38' font-family='Segoe UI, sans-serif' font-size='12.5' font-weight='600' fill='%236B7280'>Total Net Profit</text>" &
+  
+  "<text x='18' y='74' font-family='Segoe UI, sans-serif' font-size='23' font-weight='700' fill='%23111827'>" &
+    "<animate attributeName='opacity' from='0' to='1' dur='0.6s' fill='freeze'/>" &
+    _Txt &
+  "</text>" &
+  
+  "<rect x='158' y='28' width='46' height='46' rx='12' fill='%23E8F5E9'>" &
+    "<animate attributeName='opacity' values='1;0.65;1' dur='2.2s' repeatCount='indefinite'/>" &
+  "</rect>" &
+  
+  "<g transform='translate(168,38) scale(1.1)' fill='none' stroke='%23156E3A' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'>" &
+    "<g>" &
+      "<polyline points='1 18 8.5 10.5 13.5 15.5 23 6' stroke-dasharray='36' stroke-dashoffset='36'>" &
+        "<animate attributeName='stroke-dashoffset' values='36;0;0;36' keyTimes='0;0.45;0.82;1' dur='2.4s' repeatCount='indefinite'/>" &
+      "</polyline>" &
+      "<polyline points='17 6 23 6 23 12' opacity='0'>" &
+        "<animate attributeName='opacity' values='0;0;1;1;0' keyTimes='0;0.38;0.5;0.82;1' dur='2.4s' repeatCount='indefinite'/>" &
+      "</polyline>" &
+      "<animateTransform attributeName='transform' type='translate' values='0,1; 0,-1.5; 0,1' dur='2.4s' repeatCount='indefinite'/>" &
+    "</g>" &
+  "</g>" &
+"</svg>"
+
+
+
+
+
+
+
+3.
+
+SVG_OV_3_Clients = 
+VAR _Val = SUM('Brokers Data 2021-2026'[Active_Clients])
+VAR _Txt = IF(_Val >= 1000000, FORMAT(_Val / 1000000, "0.0") & "M", FORMAT(_Val / 1000, "0.0") & "K")
+RETURN
+"data:image/svg+xml;utf8," &
+"<svg xmlns='http://www.w3.org/2000/svg' width='220' height='100' viewBox='0 0 220 100'>" &
+  "<rect x='2' y='2' width='216' height='96' rx='12' fill='%23FFFFFF' stroke='%23E5E7EB' stroke-width='1.5'/>" &
+  
+  "<rect x='18' y='2' width='184' height='4' rx='2' fill='%23156E3A'>" &
+    "<animate attributeName='width' from='0' to='184' dur='0.7s' fill='freeze'/>" &
+  "</rect>" &
+  
+  "<text x='18' y='38' font-family='Segoe UI, sans-serif' font-size='12.5' font-weight='600' fill='%236B7280'>Active Clients</text>" &
+  
+  "<text x='18' y='74' font-family='Segoe UI, sans-serif' font-size='25' font-weight='700' fill='%23111827'>" &
+    "<animate attributeName='opacity' from='0' to='1' dur='0.6s' fill='freeze'/>" &
+    _Txt &
+  "</text>" &
+  
+  "<rect x='158' y='28' width='46' height='46' rx='12' fill='%23E8F5E9'>" &
+    "<animate attributeName='opacity' values='1;0.65;1' dur='2.2s' repeatCount='indefinite'/>" &
+  "</rect>" &
+  
+  "<g transform='translate(168,38) scale(1.1)' fill='none' stroke='%23156E3A' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'>" &
+    "<g>" &
+      "<path d='M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2'/>" &
+      "<circle cx='9' cy='7' r='4'/>" &
+      "<animateTransform attributeName='transform' type='translate' values='0,0; 0,-1.5; 0,0' dur='2.4s' repeatCount='indefinite'/>" &
+    "</g>" &
+    "<g>" &
+      "<path d='M23 21v-2a4 4 0 0 0-3-3.87'/>" &
+      "<path d='M16 3.13a4 4 0 0 1 0 7.75'/>" &
+      "<animateTransform attributeName='transform' type='translate' values='-3,0; 0,0; 0,0; -3,0' keyTimes='0;0.35;0.75;1' dur='2.4s' repeatCount='indefinite'/>" &
+      "<animate attributeName='opacity' values='0.25;1;1;0.25' keyTimes='0;0.35;0.75;1' dur='2.4s' repeatCount='indefinite'/>" &
+    "</g>" &
+  "</g>" &
+"</svg>"
+
+
+
+
+4.
+
+SVG_OV_4_Revenue = 
+VAR _Val = SUM('Brokers Data 2021-2026'[Operating_Revenue_Cr])
+VAR _Txt = IF(_Val >= 1000, "₹" & FORMAT(_Val / 1000, "0.0") & "K Cr", "₹" & FORMAT(_Val, "#,##0") & " Cr")
+RETURN
+"data:image/svg+xml;utf8," &
+"<svg xmlns='http://www.w3.org/2000/svg' width='220' height='100' viewBox='0 0 220 100'>" &
+  "<rect x='2' y='2' width='216' height='96' rx='12' fill='%23FFFFFF' stroke='%23E5E7EB' stroke-width='1.5'/>" &
+  
+  "<rect x='18' y='2' width='184' height='4' rx='2' fill='%23156E3A'>" &
+    "<animate attributeName='width' from='0' to='184' dur='0.7s' fill='freeze'/>" &
+  "</rect>" &
+  
+  "<text x='18' y='38' font-family='Segoe UI, sans-serif' font-size='12.5' font-weight='600' fill='%236B7280'>Operating Revenue</text>" &
+  
+  "<text x='18' y='74' font-family='Segoe UI, sans-serif' font-size='23' font-weight='700' fill='%23111827'>" &
+    "<animate attributeName='opacity' from='0' to='1' dur='0.6s' fill='freeze'/>" &
+    _Txt &
+  "</text>" &
+  
+  "<rect x='158' y='28' width='46' height='46' rx='12' fill='%23E8F5E9'>" &
+    "<animate attributeName='opacity' values='1;0.65;1' dur='2.2s' repeatCount='indefinite'/>" &
+  "</rect>" &
+  
+  "<g transform='translate(168,38) scale(1.1)' fill='none' stroke='%23156E3A' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'>" &
+    "<g>" &
+      "<line x1='12' y1='1' x2='12' y2='23' stroke-dasharray='24' stroke-dashoffset='24'>" &
+        "<animate attributeName='stroke-dashoffset' values='24;0;0;24' keyTimes='0;0.35;0.8;1' dur='2.4s' repeatCount='indefinite'/>" &
+      "</line>" &
+      "<path d='M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6' stroke-dasharray='45' stroke-dashoffset='45'>" &
+        "<animate attributeName='stroke-dashoffset' values='45;0;0;45' keyTimes='0;0.45;0.8;1' dur='2.4s' repeatCount='indefinite'/>" &
+      "</path>" &
+      "<animateTransform attributeName='transform' type='translate' values='0,1; 0,-2; 0,1' dur='2.4s' repeatCount='indefinite'/>" &
+    "</g>" &
+  "</g>" &
+"</svg>"
+
+
+
+
+
+5.
+
+SVG_OV_5_PATMargin = 
+VAR _Margin = DIVIDE(SUM('Brokers Data 2021-2026'[Net_Profit_PAT_Cr]), SUM('Brokers Data 2021-2026'[Operating_Revenue_Cr]), 0)
+VAR _Txt = SUBSTITUTE(FORMAT(_Margin, "0.0%"), "%", "%25")
+RETURN
+"data:image/svg+xml;utf8," &
+"<svg xmlns='http://www.w3.org/2000/svg' width='220' height='100' viewBox='0 0 220 100'>" &
+  "<rect x='2' y='2' width='216' height='96' rx='12' fill='%23FFFFFF' stroke='%23E5E7EB' stroke-width='1.5'/>" &
+  
+  "<rect x='18' y='2' width='184' height='4' rx='2' fill='%23156E3A'>" &
+    "<animate attributeName='width' from='0' to='184' dur='0.7s' fill='freeze'/>" &
+  "</rect>" &
+  
+  "<text x='18' y='38' font-family='Segoe UI, sans-serif' font-size='12.5' font-weight='600' fill='%236B7280'>PAT Margin %25</text>" &
+  
+  "<text x='18' y='74' font-family='Segoe UI, sans-serif' font-size='25' font-weight='700' fill='%23111827'>" &
+    "<animate attributeName='opacity' from='0' to='1' dur='0.6s' fill='freeze'/>" &
+    _Txt &
+  "</text>" &
+  
+  "<rect x='158' y='28' width='46' height='46' rx='12' fill='%23E8F5E9'>" &
+    "<animate attributeName='opacity' values='1;0.65;1' dur='2.2s' repeatCount='indefinite'/>" &
+  "</rect>" &
+  
+  "<g transform='translate(168,38) scale(1.1)' fill='none' stroke='%23156E3A' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'>" &
+    "<line x1='19' y1='5' x2='5' y2='19' stroke-dasharray='22' stroke-dashoffset='22'>" &
+      "<animate attributeName='stroke-dashoffset' values='22;0;0;22' keyTimes='0;0.4;0.82;1' dur='2.4s' repeatCount='indefinite'/>" &
+    "</line>" &
+    "<circle cx='6.5' cy='6.5' r='2.5'>" &
+      "<animate attributeName='r' values='2.5;3.1;2.5;2.5' keyTimes='0;0.25;0.5;1' dur='2.4s' repeatCount='indefinite'/>" &
+    "</circle>" &
+    "<circle cx='17.5' cy='17.5' r='2.5'>" &
+      "<animate attributeName='r' values='2.5;2.5;3.1;2.5' keyTimes='0;0.5;0.75;1' dur='2.4s' repeatCount='indefinite'/>" &
+    "</circle>" &
+  "</g>" &
+"</svg>"
+
+
+
+
+6.
+
+SVG_OV_6_ActiveRatio = 
+VAR _Raw  = AVERAGE('Brokers Data 2021-2026'[Active_to_Demat_Pct])
+VAR _Norm = IF(_Raw > 1, _Raw / 100, _Raw)
+VAR _Txt  = SUBSTITUTE(FORMAT(_Norm, "0.0%"), "%", "%25")
+RETURN
+"data:image/svg+xml;utf8," &
+"<svg xmlns='http://www.w3.org/2000/svg' width='220' height='100' viewBox='0 0 220 100'>" &
+  "<rect x='2' y='2' width='216' height='96' rx='12' fill='%23FFFFFF' stroke='%23E5E7EB' stroke-width='1.5'/>" &
+  
+  "<rect x='18' y='2' width='184' height='4' rx='2' fill='%23156E3A'>" &
+    "<animate attributeName='width' from='0' to='184' dur='0.7s' fill='freeze'/>" &
+  "</rect>" &
+  
+  "<text x='18' y='38' font-family='Segoe UI, sans-serif' font-size='12.5' font-weight='600' fill='%236B7280'>Active Demat Ratio</text>" &
+  
+  "<text x='18' y='74' font-family='Segoe UI, sans-serif' font-size='25' font-weight='700' fill='%23111827'>" &
+    "<animate attributeName='opacity' from='0' to='1' dur='0.6s' fill='freeze'/>" &
+    _Txt &
+  "</text>" &
+  
+  "<rect x='158' y='28' width='46' height='46' rx='12' fill='%23E8F5E9'>" &
+    "<animate attributeName='opacity' values='1;0.6;1' dur='2s' repeatCount='indefinite'/>" &
+  "</rect>" &
+  
+  "<g transform='translate(168,38) scale(1.1)' fill='none' stroke='%23156E3A' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'>" &
+    "<path d='M22 12h-4l-3 9L9 3l-3 9H2' stroke-dasharray='50' stroke-dashoffset='50'>" &
+      "<animate attributeName='stroke-dashoffset' values='50;0;0;-50' keyTimes='0;0.45;0.75;1' dur='2.2s' repeatCount='indefinite'/>" &
+    "</path>" &
+  "</g>" &
+"</svg>"
+
+
+
+7.
+
+SVG_OV_ARPU = 
+VAR _Val = 
+    DIVIDE(
+        SUM('Brokers Data 2021-2026'[Operating_Revenue_Cr]) * 10000000,
+        SUM('Brokers Data 2021-2026'[Active_Clients]),
+        0
+    )
+VAR _Txt  = "₹" & FORMAT(_Val, "#,##0")
+VAR _Size = IF(LEN(_Txt) > 8, 21, 25)
+RETURN
+"data:image/svg+xml;utf8," &
+"<svg xmlns='http://www.w3.org/2000/svg' width='220' height='100' viewBox='0 0 220 100'>" &
+  "<rect x='2' y='2' width='216' height='96' rx='12' fill='%23FFFFFF' stroke='%23E5E7EB' stroke-width='1.5'/>" &
+  
+  "<rect x='18' y='2' width='184' height='4' rx='2' fill='%23156E3A'>" &
+    "<animate attributeName='width' from='0' to='184' dur='0.7s' fill='freeze'/>" &
+  "</rect>" &
+  
+  "<text x='18' y='38' font-family='Segoe UI, sans-serif' font-size='12.5' font-weight='600' fill='%236B7280'>ARPU (INR)</text>" &
+  
+  "<text x='18' y='74' font-family='Segoe UI, sans-serif' font-size='" & _Size & "' font-weight='700' fill='%23111827'>" &
+    "<animate attributeName='opacity' from='0' to='1' dur='0.6s' fill='freeze'/>" &
+    _Txt &
+  "</text>" &
+  
+  "<rect x='158' y='28' width='46' height='46' rx='12' fill='%23E8F5E9'>" &
+    "<animate attributeName='opacity' values='1;0.65;1' dur='2.2s' repeatCount='indefinite'/>" &
+  "</rect>" &
+  
+  "<g transform='translate(168,38) scale(1.1)'>" &
+    "<circle cx='12' cy='-2' r='2.3' fill='%23156E3A'>" &
+      "<animate attributeName='cy' values='-4;6;6' keyTimes='0;0.55;1' dur='2.2s' repeatCount='indefinite'/>" &
+      "<animate attributeName='opacity' values='0;1;0;0' keyTimes='0;0.25;0.6;1' dur='2.2s' repeatCount='indefinite'/>" &
+    "</circle>" &
+    "<g fill='none' stroke='%23156E3A' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'>" &
+      "<path d='M21 12V7H5a2 2 0 0 1 0-4h14v4'/>" &
+      "<path d='M3 5v14a2 2 0 0 0 2 2h16v-5'/>" &
+      "<path d='M18 12a2 2 0 0 0 0 4h4v-4z'/>" &
+      "<animateTransform attributeName='transform' type='translate' values='0,0; 0,0; 0,1.8; 0,0' keyTimes='0;0.5;0.68;1' dur='2.2s' repeatCount='indefinite'/>" &
+    "</g>" &
+  "</g>" &
+"</svg>"
+

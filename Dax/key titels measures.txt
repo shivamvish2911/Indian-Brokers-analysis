@@ -1,0 +1,61 @@
+1.
+
+
+Selected App Rating = 
+IF(
+    HASONEVALUE('Brokers Details'[Brand_Name]),
+    FORMAT(SELECTEDVALUE('Brokers Details'[App_Rating]), "0.0") & " ★",
+    "Select a Broker"
+)
+
+
+
+2.
+
+Selected Broker Logo = 
+IF(
+    HASONEVALUE('Brokers Details'[Brand_Name]),
+    SELECTEDVALUE('Brokers Details'[Brokers logos.Image_URL]),
+    BLANK()
+)
+
+
+3.
+
+
+Selected Founded Year = 
+IF(
+    HASONEVALUE('Brokers Details'[Brand_Name]),
+    "Year " & SELECTEDVALUE('Brokers Details'[Founded_Year]),
+    "Select a Broker"
+)
+
+
+
+4.
+
+SVG_Header_Title = 
+"data:image/svg+xml;utf8," &
+"<svg xmlns='http://www.w3.org/2000/svg' width='360' height='56' viewBox='0 0 360 56'>" &
+  "<rect x='8' y='28' width='8' height='18' rx='2' fill='%23FDE047'>" &
+    "<animate attributeName='height' from='0' to='18' dur='0.6s' fill='freeze'/>" &
+    "<animate attributeName='y' from='46' to='28' dur='0.6s' fill='freeze'/>" &
+  "</rect>" &
+  "<rect x='18' y='20' width='8' height='26' rx='2' fill='%23FACC15'>" &
+    "<animate attributeName='height' from='0' to='26' dur='0.75s' fill='freeze'/>" &
+    "<animate attributeName='y' from='46' to='20' dur='0.75s' fill='freeze'/>" &
+  "</rect>" &
+  "<rect x='28' y='11' width='8' height='35' rx='2' fill='%23EAB308'>" &
+    "<animate attributeName='height' from='0' to='35' dur='0.9s' fill='freeze'/>" &
+    "<animate attributeName='y' from='46' to='11' dur='0.9s' fill='freeze'/>" &
+  "</rect>" &
+  "<text x='50' y='28' font-family='Segoe UI, sans-serif' font-size='17' font-weight='700' fill='%23111827'>Stock Brokers Analysis Dashboard</text>" &
+  "<text x='50' y='45' font-family='Segoe UI, sans-serif' font-size='11.5' font-weight='500' fill='%236B7280'>Executive View</text>" &
+"</svg>"
+
+
+
+
+
+
+

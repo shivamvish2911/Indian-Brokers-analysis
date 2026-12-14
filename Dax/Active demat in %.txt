@@ -1,0 +1,6 @@
+Active Demat in % = 
+DIVIDE(
+    SUM('Brokers Data 2021-2026'[Active_Clients]),
+    SUM('Brokers Data 2021-2026'[Total_Demat_Accounts]),
+    0
+)

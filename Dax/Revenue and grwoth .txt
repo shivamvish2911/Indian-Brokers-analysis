@@ -1,0 +1,26 @@
+Revenue & growth = 
+VAR Rev = SUM('Brokers Data 2021-2026'[Operating_Revenue_Cr])
+VAR MaxRev = 
+    CALCULATE(
+        MAXX(
+            VALUES('Brokers Data 2021-2026'[Brand_Name]),
+            CALCULATE(SUM('Brokers Data 2021-2026'[Operating_Revenue_Cr]))
+        ),
+        ALLEXCEPT('Brokers Data 2021-2026', 'Brokers Data 2021-2026'[Year], 'Brokers Data 2021-2026'[Fiscal_Year])
+    )
+VAR BarWidth = MAX(8, ROUND(DIVIDE(Rev, MaxRev, 0) * 146, 0))
+VAR Growth = AVERAGE('Brokers Data 2021-2026'[YoY_Growth_Pct])
+VAR BadgeBg = IF(Growth >= 0, "rgb(220,252,231)", "rgb(254,226,226)")
+VAR BadgeText = IF(Growth >= 0, "rgb(22,101,52)", "rgb(185,28,28)")
+VAR Arrow = IF(Growth >= 0, "▲ ", "▼ ")
+VAR GrowthText = Arrow & FORMAT(ABS(Growth) * 100, "0.0") & "%25"
+VAR RevText = "₹" & FORMAT(Rev, "#,##0") & " Cr"
+RETURN
+"data:image/svg+xml;utf8," &
+"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 44'>" &
+  "<text x='0' y='16' font-family='Segoe UI, sans-serif' font-size='11' font-weight='700' fill='rgb(15,23,42)'>" & RevText & "</text>" &
+  "<rect x='92' y='4' width='56' height='16' rx='8' fill='" & BadgeBg & "'/>" &
+  "<text x='120' y='14.5' text-anchor='middle' font-family='Segoe UI, sans-serif' font-size='8.5' font-weight='700' fill='" & BadgeText & "'>" & GrowthText & "</text>" &
+  "<rect x='0' y='28' width='148' height='8' rx='4' fill='rgb(226,232,240)'/>" &
+  "<rect x='0' y='28' width='" & BarWidth & "' height='8' rx='4' fill='rgb(22,101,52)'/>" &
+"</svg>"

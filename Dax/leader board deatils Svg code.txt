@@ -1,0 +1,103 @@
+LB_Broker = 
+VAR _NameRaw = SELECTEDVALUE('Brokers Details'[Brand_Name], "")
+VAR _Name    = SUBSTITUTE(SUBSTITUTE(_NameRaw, "&", "%26amp;"), "%", "%25")
+VAR _Logo    = SELECTEDVALUE('Brokers Details'[Brokers logos.Image_URL], "")
+RETURN
+IF(
+    _Name = "", BLANK(),
+    "data:image/svg+xml;utf8," &
+    "<svg xmlns='http://www.w3.org/2000/svg' width='150' height='36' viewBox='0 0 150 36'>" &
+      "<rect x='1' y='3' width='30' height='30' rx='6' fill='%23FFFFFF' stroke='%23E5E7EB' stroke-width='1'/>" &
+      IF(_Logo <> "", "<image href='" & _Logo & "' x='4' y='6' width='24' height='24' preserveAspectRatio='xMidYMid meet'/>", "") &
+      "<text x='38' y='22' font-family='Segoe UI, sans-serif' font-size='12' font-weight='600' fill='%23111827'>" & _Name & "</text>" &
+    "</svg>"
+)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+LB_Category = 
+VAR _Cat = SELECTEDVALUE('Brokers Details'[Category], "")
+VAR _Bg  = SWITCH(TRUE(), CONTAINSSTRING(_Cat, "Discount"), "%23E8F5E9", CONTAINSSTRING(_Cat, "Bank"), "%23EFF6FF", "%23FEF3C7")
+VAR _Txt = SWITCH(TRUE(), CONTAINSSTRING(_Cat, "Discount"), "%23156E3A", CONTAINSSTRING(_Cat, "Bank"), "%231D4ED8", "%23B45309")
+RETURN
+IF(
+    _Cat = "", BLANK(),
+    "data:image/svg+xml;utf8," &
+    "<svg xmlns='http://www.w3.org/2000/svg' width='90' height='36' viewBox='0 0 90 36'>" &
+      "<rect x='2' y='8' width='84' height='20' rx='5' fill='" & _Bg & "'/>" &
+      "<text x='44' y='21.5' text-anchor='middle' font-family='Segoe UI, sans-serif' font-size='10' font-weight='600' fill='" & _Txt & "'>" & _Cat & "</text>" &
+    "</svg>"
+)
+
+
+
+
+
+
+LB_Revenue = 
+VAR _Rev = SUM('Brokers Data 2021-2026'[Operating_Revenue_Cr])
+RETURN IF(ISBLANK(_Rev), BLANK(), "₹" & FORMAT(_Rev, "#,##0") & " Cr")
+
+
+
+
+
+
+
+
+
+
+LB_YoY_Growth = 
+VAR _Rev    = SUM('Brokers Data 2021-2026'[Operating_Revenue_Cr])
+VAR _MaxRev = CALCULATE(MAXX(ALLSELECTED('Brokers Details'[Brand_Name]), SUM('Brokers Data 2021-2026'[Operating_Revenue_Cr])))
+VAR _GRaw   = AVERAGE('Brokers Data 2021-2026'[YoY_Growth_Pct])
+VAR _GNorm  = IF(ABS(_GRaw) > 5, _GRaw / 100, _GRaw)
+
+VAR _IsPos  = _GNorm >= 0
+VAR _Arrow  = IF(_IsPos, "▲ ", "▼ ")
+VAR _GTxt   = _Arrow & SUBSTITUTE(FORMAT(ABS(_GNorm), "0.0%"), "%", "%25")
+VAR _GBg    = IF(_IsPos, "%23DCFCE7", "%23FEE2E2")
+VAR _GClr   = IF(_IsPos, "%2315803D", "%23B91C1C")
+
+VAR _BarW   = SUBSTITUTE(FORMAT(MIN(MAX(DIVIDE(_Rev, _MaxRev, 0), 0.08), 1) * 55, "0.0"), ",", ".")
+
+RETURN
+IF(
+    ISBLANK(_Rev), BLANK(),
+    "data:image/svg+xml;utf8," &
+    "<svg xmlns='http://www.w3.org/2000/svg' width='130' height='36' viewBox='0 0 130 36'>" &
+      "<rect x='2' y='8' width='62' height='20' rx='5' fill='" & _GBg & "'/>" &
+      "<text x='33' y='21.5' text-anchor='middle' font-family='Segoe UI, sans-serif' font-size='10' font-weight='700' fill='" & _GClr & "'>" & _GTxt & "</text>" &
+      "<rect x='72' y='14' width='55' height='8' rx='4' fill='%23E5E7EB'/>" &
+      "<rect x='72' y='14' width='" & _BarW & "' height='8' rx='4' fill='%23156E3A'/>" &
+    "</svg>"
+)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+

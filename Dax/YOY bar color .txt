@@ -1,0 +1,6 @@
+ARPU OF Broker = 
+DIVIDE(
+    SUM('Brokers Data 2021-2026'[Operating_Revenue_Cr]) * 10000000,
+    SUM('Brokers Data 2021-2026'[Active_Clients]),
+    0
+)

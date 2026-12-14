@@ -1,0 +1,68 @@
+Active Demat Gauge SVG = 
+VAR RawVal = COALESCE([Active Demat in %], 0)
+-- Handles both decimal (0.2764) and whole-number (27.64) formats automatically
+VAR NormVal = IF(RawVal > 1, RawVal / 100, RawVal)
+VAR ClampedVal = MIN(MAX(NormVal, 0), 1)
+VAR DisplayPct = SUBSTITUTE(FORMAT(ClampedVal, "0.00%"), "%", "%25")
+VAR TargetVal = 0.50
+
+-- Semi-circle arc math (Radius = 80, Center = 100, 100)
+VAR Radius = 80
+VAR Circumference = PI() * Radius
+VAR DashOffset = Circumference * (1 - ClampedVal)
+VAR CircStr = SUBSTITUTE(FORMAT(Circumference, "0.00"), ",", ".")
+VAR OffsetStr = SUBSTITUTE(FORMAT(DashOffset, "0.00"), ",", ".")
+
+-- Current value end-point coordinates (for live pulsing dot)
+VAR ValAngle = PI() * (1 - ClampedVal)
+VAR EndX = SUBSTITUTE(FORMAT(100 + Radius * COS(ValAngle), "0.0"), ",", ".")
+VAR EndY = SUBSTITUTE(FORMAT(100 - Radius * SIN(ValAngle), "0.0"), ",", ".")
+
+-- Target benchmark tick coordinates
+VAR TargetAngle = PI() * (1 - TargetVal)
+VAR TargetX1 = SUBSTITUTE(FORMAT(100 + (Radius - 11) * COS(TargetAngle), "0.0"), ",", ".")
+VAR TargetY1 = SUBSTITUTE(FORMAT(100 - (Radius - 11) * SIN(TargetAngle), "0.0"), ",", ".")
+VAR TargetX2 = SUBSTITUTE(FORMAT(100 + (Radius + 11) * COS(TargetAngle), "0.0"), ",", ".")
+VAR TargetY2 = SUBSTITUTE(FORMAT(100 - (Radius + 11) * SIN(TargetAngle), "0.0"), ",", ".")
+
+VAR SVG = 
+"data:image/svg+xml;utf8," & 
+"<svg xmlns='http://www.w3.org/2000/svg' width='200' height='125' viewBox='0 0 200 125'>" &
+  "<defs>" &
+    "<linearGradient id='dhanGreenGrad' x1='0%25' y1='0%25' x2='100%25' y2='0%25'>" &
+      "<stop offset='0%25' stop-color='%232E7D32'/>" &
+      "<stop offset='100%25' stop-color='%231B5E20'/>" &
+    "</linearGradient>" &
+  "</defs>" &
+  
+  "<path d='M 20 100 A 80 80 0 0 1 180 100' fill='none' stroke='%23EAEAEA' stroke-width='18' stroke-linecap='round'/>" &
+  
+  "<path d='M 20 100 A 80 80 0 0 1 180 100' fill='none' stroke='url(%23dhanGreenGrad)' stroke-width='18' stroke-linecap='round' " &
+        "stroke-dasharray='" & CircStr & "' stroke-dashoffset='" & CircStr & "'>" &
+    "<animate attributeName='stroke-dashoffset' from='" & CircStr & "' to='" & OffsetStr & "' dur='1.1s' calcMode='spline' keyTimes='0;1' keySplines='0.22 1 0.36 1' fill='freeze'/>" &
+  "</path>" &
+  
+  "<circle cx='" & EndX & "' cy='" & EndY & "' r='9' fill='%232E7D32' opacity='0'>" &
+    "<animate attributeName='opacity' values='0;0.35;0' begin='0.9s' dur='2s' repeatCount='indefinite'/>" &
+    "<animate attributeName='r' values='7;14;7' begin='0.9s' dur='2s' repeatCount='indefinite'/>" &
+  "</circle>" &
+  "<circle cx='" & EndX & "' cy='" & EndY & "' r='4.5' fill='%23FFFFFF' stroke='%231B5E20' stroke-width='2.5' opacity='0'>" &
+    "<animate attributeName='opacity' from='0' to='1' begin='0.85s' dur='0.3s' fill='freeze'/>" &
+  "</circle>" &
+        
+  "<line x1='" & TargetX1 & "' y1='" & TargetY1 & "' x2='" & TargetX2 & "' y2='" & TargetY2 & "' " &
+        "stroke='%23111111' stroke-width='2.5' stroke-linecap='round' opacity='0'>" &
+    "<animate attributeName='opacity' from='0' to='1' dur='0.6s' fill='freeze'/>" &
+  "</line>" &
+        
+  "<text x='100' y='86' text-anchor='middle' font-family='Segoe UI, sans-serif' font-size='26' font-weight='700' fill='%231A1A1A' opacity='0'>" &
+    "<animate attributeName='opacity' from='0' to='1' dur='0.7s' fill='freeze'/>" &
+    DisplayPct &
+  "</text>" &
+  "<text x='100' y='103' text-anchor='middle' font-family='Segoe UI, sans-serif' font-size='8.5' font-weight='600' fill='%23666666'>ACTIVE DEMAT IN %25</text>" &
+  
+  "<text x='20' y='119' text-anchor='middle' font-family='Segoe UI, sans-serif' font-size='8' fill='%23888888'>0.00%25</text>" &
+  "<text x='180' y='119' text-anchor='middle' font-family='Segoe UI, sans-serif' font-size='8' fill='%23888888'>100.00%25</text>" &
+"</svg>"
+
+RETURN SVG

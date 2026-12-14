@@ -1,0 +1,24 @@
+Client Growth-YOY = 
+VAR CurrentYear = MAX('Brokers Data 2021-2026'[Year])
+VAR CurrentClients = SUM('Brokers Data 2021-2026'[Active_Clients])
+VAR PrevClients = 
+    CALCULATE(
+        SUM('Brokers Data 2021-2026'[Active_Clients]),
+        REMOVEFILTERS('Brokers Data 2021-2026'[Year], 'Brokers Data 2021-2026'[Fiscal_Year]),
+        'Brokers Data 2021-2026'[Year] = CurrentYear - 1
+    )
+VAR Growth = DIVIDE(CurrentClients - PrevClients, PrevClients)
+RETURN
+IF(
+    ISBLANK(Growth),
+    "N/A",
+    IF(
+        Growth > 0,
+        "▲ +" & FORMAT(Growth, "0.0%"),
+        IF(
+            Growth < 0,
+            "▼ " & FORMAT(Growth, "0.0%"),
+            "0.0%"
+        )
+    )
+)
