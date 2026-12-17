@@ -1,6 +1,6 @@
 # 📊 Indian Stock Brokers Financial & Market Analytics Dashboard (2021–2026)
 
-[![Live Dashboard](https://img.shields.io/badge/Live%20Dashboard-Open%20in%20Power%20BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)](https://app.powerbi.com/view?r=eyJrIjoiN2Y0Mjc5ZGQtNWU4YS00NzFlLThmM2MtNjgxZTM0ODE2MDk4IiwidCI6ImY3NjU2YThkLTIyNGEtNGIxNi04MzRiLWZiZjhjNWM1MjUyYSJ9)
+[![Live Dashboard](https://img.shields.io/badge/Live%20Dashboard-Open%20in%20Power%20BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)](https://app.powerbi.com/view?r=eyJrIjoiZTQwYjAyNzUtN2ViMS00MzJhLThjMDItMDM1OWJmNDEwYTE4IiwidCI6ImY3NjU2YThkLTIyNGEtNGIxNi04MzRiLWZiZjhjNWM1MjUyYSJ9)
 [![DAX & SVG](https://img.shields.io/badge/DAX-Custom%20SVG%20Visuals-10B981?style=for-the-badge)](https://github.com/shivamvish2911/Indian-Brokers-analysis/tree/main/Dax)
 [![Dataset](https://img.shields.io/badge/Dataset-2021--2026%20%7C%2020%20Brokers-0284C7?style=for-the-badge)](https://github.com/shivamvish2911/Indian-Brokers-analysis/tree/main/Data)
 
